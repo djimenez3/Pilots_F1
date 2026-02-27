@@ -1,0 +1,6 @@
+<h1>Estàs segur que vols esborrar a {{ piloto.nom }}?</h1>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Sí, esborrar</button>
+    <a href="{% url 'lista_pilotos' %}">No, tornar</a>
+</form>

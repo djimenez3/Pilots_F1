@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Afegir Pilot</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        form { background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd; }
+        .btn { background: #e10600; color: white; padding: 10px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Afegir un nou Pilot de F1</h1>
+    <form method="POST">
+        {% csrf_token %} {{ form.as_p }}
+        <button type="submit" class="btn">Guardar Pilot</button>
+    </form>
+    <br>
+    <a href="{% url 'lista_pilotos' %}">Tornar al llistat</a>
+</body>
+</html>

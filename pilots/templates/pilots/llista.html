@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>F1 Pilots - Django</title>
+    <style>
+        .pilot { border: 1px solid #ccc; padding: 10px; margin: 10px; border-radius: 8px; font-family: Arial; }
+        .circuits { color: #555; }
+        h1 { color: #e10600; } /* Color F1 */
+    </style>
+</head>
+<body>
+    <h1>Llista de Pilots de F1 (Django Version)</h1>
+    
+    {% for pilot in pilotos %}
+    <div class="pilot">
+        <h2>{{ pilot.nom }}</h2>
+        <p><strong>Equip:</strong> {{ pilot.equip.nombre }}</p>
+        <p><strong>Any de debut:</strong> {{ pilot.debut }}</p>
+        <a href="{% url 'editar_piloto' pilot.pk %}">Editar</a> | 
+        <a href="{% url 'borrar_piloto' pilot.pk %}">Esborrar</a>
+        <div class="circuits">
+            <strong>Circuits guanyats:</strong>
+            <ul>
+                {# Convertimos el texto de circuitos en una lista #}
+                <li>{{ pilot.circuits }}</li>
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>
